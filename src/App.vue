@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppHeader from '@/components/App/AppHeader.vue'
-import MainSection from '@/views/main/components/MainSection.vue'
 </script>
 
 <template>

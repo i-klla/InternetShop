@@ -1,33 +1,26 @@
 <script setup lang="ts">
 import MainCard from '@/components/card/MainCard.vue';
 import type { Product } from '@/types';
+import { ref } from 'vue';
+import shopApi from '@/api/shopApi.ts'
+import { onMounted } from 'vue'
 
-const cards: Product[] = [
-  {
-    id: 1,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230.00,
-    discountedPrice: 200.00
-  },
-  {
-    id: 2,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230.00,
-    discountedPrice: 200.00
-  },
-  {
-    id: 3,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230.00,
-    discountedPrice: 200.00
-  },
-  {
-    id: 4,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230.00,
-    discountedPrice: 200.00
+
+onMounted(async () => {
+  await fetchProducts();
+})
+
+const products = ref<Product[]>();
+
+async function fetchProducts() {
+  try {
+    const response = await shopApi.get('/products');
+     products.value = response.data.slice(0,4)
   }
-];
+  catch (err) {
+    console.log(err);
+  }
+}
 </script>
 
 <template>
@@ -42,9 +35,10 @@ const cards: Product[] = [
     </div>
     <div class="FeaturedProductsSection__body">
       <MainCard
-        v-for="card in cards"
+        v-for="card in products"
         :key="card.id"
         :card="card"
+
       />
     </div>
   </div>

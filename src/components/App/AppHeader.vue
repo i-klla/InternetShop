@@ -16,10 +16,10 @@ const isHomePage = computed(() => {
         <base-icon name="logo" size="40" :is-dark="isHomePage" />
       </div>
       <div class="header__menu">
-        <a class="header__link" href="#"> Home</a>
-        <a class="header__link" href="#">Categories</a>
-        <a class="header__link" href="#">Contact Us</a>
-        <a class="header__link" href="#">Blog</a>
+        <router-link class="header__link" to="/"> Home</router-link>
+        <router-link class="header__link" to="/catalog">Catalog</router-link>
+        <router-link class="header__link" to="/">Contact Us</router-link>
+        <router-link class="header__link" to="/">Blog</router-link>
       </div>
       <div class="header__icons">
         <base-icon name="profil" size="20" :is-dark="isHomePage" />

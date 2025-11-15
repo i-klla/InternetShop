@@ -5,14 +5,14 @@
     card: Product
   }>()
 
-  const calcDiscount = (originalPrice: number, discountedPrice: number): number => {
-    return Math.round(((originalPrice - discountedPrice) / originalPrice) * 100);
-  };
+  // const calcDiscount = (originalPrice: number, discountedPrice: number): number => {
+  //   return Math.round(((originalPrice - discountedPrice) / originalPrice) * 100);
+  // };
 
   const addToCart = (product: Product) => {
     console.log('Added to cart', product);
     // логика добавления в корзину (-_-)
-    alert(`Товар "${product.name}" добавлен в корзину! `);
+    alert(`Товар "${product.title}" добавлен в корзину! `);
   };
 </script>
 
@@ -21,24 +21,14 @@
   <div
     class="MainCard__card"
   >
-    <div class="MainCard__img">
-      <div
-        v-if="card.originalPrice > card.discountedPrice"
-        class="MainCard__discountBadge"
-      >
-        -{{ calcDiscount(card.originalPrice, card.discountedPrice) }}%
-      </div>
+    <div class="MainCard__img-wrapper">
+      <img class="MainCard__img" :src="card.images[0]" alt="">
     </div>
     <div class="MainCard__content">
-      <div class="MainCard__title">{{card.name}}</div>
+      <div class="MainCard__title">{{card.title}}</div>
       <div class="MainCard__footer">
         <div class="MainCard__price">
-        <span class="MainCard__price MainCard__price--old">
-            ${{ card.originalPrice.toFixed(2) }}
-        </span>
-          <span class="MainCard__price MainCard__price--new">
-            ${{ card.discountedPrice.toFixed(2) }}
-        </span>
+            ${{ card.price }}
         </div>
         <button
         class="MainCard__addToCart"
@@ -60,20 +50,25 @@
   margin-top: 2.4rem;
   position: relative;
   overflow: hidden;
-  width: 286px;
-  height: 432px;
+  max-width: 286px;
 
     &:hover {
       transform: translateY(-6px);
     }
 
 
-  &__img {
+  &__img-wrapper {
     max-width: 100%;
-    width: 286px;
+    max-height: 357px;
     aspect-ratio: 4/5;
     background-color: #A6A6A6;
     border-radius: 14px;
+
+  }
+
+  &__img {
+    height: 100%;
+    width: 100%;
   }
 
   &__discountBadge {
@@ -102,19 +97,26 @@
     flex-direction: column;
     padding: 0.75rem 0.8rem;
     gap: 0.5rem;
+    flex-grow: 1;
   }
 
   &__title {
     font-weight: 400;
-    font-size: 1.4rem;
+    font-size: 18px;
     line-height: 1.4;
     color: #404040;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-top: auto;
   }
 
   &__price {
@@ -124,17 +126,6 @@
     line-height: 1.4;
     font-family: Oxygen;
 
-    &--old {
-      font-size: 0.875rem;
-      text-decoration: line-through;
-      color: #404040;
-    }
-
-    &--new {
-      font-size: 1rem;
-      color: #000000;
-      font-weight: 600;
-    }
   }
 
   &__addToCart {

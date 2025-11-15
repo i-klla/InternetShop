@@ -3,6 +3,30 @@ import FiltersSidebar from './components/FiltersSidebar.vue'
 import ProductsSearch from './components/ProductsSearch.vue'
 import ProductsGrid from './components/ProductsGrid.vue'
 import FooterNewsletter from '@/components/App/FooterNewsletter.vue'
+import VButton from '@/components/V/VButton.vue'
+import { onMounted } from 'vue'
+import shopApi from '@/api/shopApi.ts'
+import { ref } from 'vue'
+import type { Product } from '@/types'
+
+onMounted(async () => {
+  await fetchProducts()
+})
+
+const products = ref<Product[]>()
+
+async function fetchProducts() {
+  try {
+    const response = await shopApi.get("/products")
+    products.value = response.data
+    isLoading.value = false
+  }
+  catch (err) {
+    console.error(err)
+  }
+}
+
+const isLoading = ref(true)
 </script>
 
 <template>
@@ -19,12 +43,10 @@ import FooterNewsletter from '@/components/App/FooterNewsletter.vue'
             sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
           </p>
         </div>
-        <ProductsGrid />
+        <ProductsGrid :products="products" :is-loading="isLoading" />
         <div class="CatalogPage__loadMore">
           <p>Showing 1–12 of 24 item(s)</p>
-          <button class="CatalogPage__loadMoreBtn">
-              Load More >
-          </button>
+          <v-button>Load More ></v-button>
         </div>
       </div>
     </div>
@@ -67,21 +89,6 @@ import FooterNewsletter from '@/components/App/FooterNewsletter.vue'
 
   &__loadMore {
 
-  }
-
-  &__loadMoreBtn {
-    padding: 1rem 2rem;
-    border-radius: 64px;
-    color: white;
-    background-color: #282828;
-    font-size: 1.25rem;
-    line-height: 1.2;
-    text-align: center;
-    transition: all 0.2s ease;
-
-    &:hover {
-      transform: translateX(6px);
-    }
   }
 }
 

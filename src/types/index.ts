@@ -1,9 +1,10 @@
 export interface Product {
   id: number;
-  name: string;
-  originalPrice: number;
-  discountedPrice: number;
-  image?: string;
+  title: string;
+  price: number;
+  images?: [string];
+  description: string;
+  category: string;
 }
 
 export interface Furniture {

@@ -1,92 +1,36 @@
 <script setup lang="ts">
 import MainCard from '@/components/card/MainCard.vue'
 import type { Product } from '@/types'
+import MainCardSkeleton from '@/components/skeleton/MainCardSkeleton.vue'
 
-const cards: Product[] = [
-  {
-    id: 1,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 2,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 3,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 4,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 5,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 6,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 7,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 8,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 9,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 10,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 11,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  },
-  {
-    id: 12,
-    name: "Double Bed & Side Tables",
-    originalPrice: 230,
-    discountedPrice: 200,
-  }
+defineProps<{
+  products: Product[],
+  isLoading: boolean
+}>()
 
-]
+
 </script>
 
 <template>
   <div class="CatalogPage__content">
       <div class="CatalogPage__grid">
-        <MainCard
-          v-for="card in cards"
-          :key="card.id"
-          :card="card"
-        />
+        <template
+        v-if="isLoading"
+        >
+          <main-card-skeleton
+            v-for="card in 4"
+            :key="card"
+          />
+        </template>
+        <template
+        v-else
+        >
+          <MainCard
+            v-for="card in products"
+            :key="card.id"
+            :card="card"
+          />
+        </template>
       </div>
   </div>
 </template>
